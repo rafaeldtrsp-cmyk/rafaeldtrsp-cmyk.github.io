@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sua compra — Vortex AI Labs</title>
+<link rel="icon" href="vortex.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#090C16;color:#F3F5FA;font-family:'Inter',system-ui,sans-serif}
+  h1,h2{font-family:'Plus Jakarta Sans',sans-serif;margin:0;letter-spacing:-.3px}
+  a{color:inherit}
+  .top{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid #1A2038;text-decoration:none}
+  .top img{width:44px;height:44px}
+  .brand b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;letter-spacing:.6px}
+  .brand span{display:block;font-size:10.5px;font-weight:700;letter-spacing:3px;color:#E8821B}
+  main{max-width:600px;margin:0 auto;padding:48px 22px 80px}
+  .card{background:#10152A;border:1px solid #222A47;border-radius:16px;padding:28px}
+  .eyebrow{font-size:13px;font-weight:700;color:#E8821B}
+  h1{font-size:30px;line-height:1.2;margin-top:10px}
+  p{color:#93A0B8;line-height:1.65;font-size:15px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 22px;border-radius:10px;border:0;
+       background:#E8821B;color:#1A0F02;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
+  .btn:hover{opacity:.92}
+  .btn.ghost{background:transparent;color:#F3F5FA;border:1px solid #2A3252}
+  .btn:focus-visible,input:focus-visible{outline:2px solid #38D6B4;outline-offset:2px}
+  .stack{display:flex;flex-direction:column;gap:12px}
+  ol{margin:0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:12px}
+  ol li{counter-increment:p;display:flex;gap:12px;color:#C7CEE0;font-size:14.5px;line-height:1.6}
+  ol li::before{content:counter(p);flex:0 0 26px;height:26px;border-radius:8px;background:rgba(232,130,27,.14);color:#E8821B;
+       font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .ok{display:flex;align-items:center;gap:9px;color:#38D6B4;font-weight:700;font-size:13.5px}
+  .muted{font-size:13px;color:#7E89A3}
+  .code{font-family:ui-monospace,Consolas,monospace;color:#F3F5FA;background:#141A33;border:1px solid #222A47;padding:2px 8px;border-radius:6px}
+  label{display:block;font-size:13.5px;font-weight:600;color:#C7CEE0;margin-bottom:8px}
+  input{width:100%;padding:14px 14px;border-radius:10px;border:1px solid #2A3252;background:#0D1120;color:#F3F5FA;font-size:16px;font-family:inherit}
+  .spin{width:22px;height:22px;border-radius:50%;border:3px solid #222A47;border-top-color:#E8821B;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+  .hide{display:none !important}
+  hr{border:0;border-top:1px solid #1A2038;margin:26px 0}
+  .help a{color:#F2A33D}
+</style>
+</head>
+<body>
+<a class="top" href="/" aria-label="Vortex AI Labs">
+  <img src="vortex.png" alt="">
+  <div class="brand"><b>VORTEX</b><span>AI LABS</span></div>
+</a>
+
+<main>
+  <!-- conferindo -->
+  <section id="v-carregando" class="card hide" aria-live="polite">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="spin" aria-hidden="true"></div>
+      <div>
+        <h2 style="font-size:19px">Confirmando seu pagamento</h2>
+        <p style="margin:4px 0 0" class="muted">Isso leva só alguns segundos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- liberado -->
+  <section id="v-ok" class="hide">
+    <div class="ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#38D6B4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pagamento confirmado</div>
+    <h1 id="ok-titulo">Obrigado pela compra</h1>
+    <p>Seus arquivos estão liberados. Baixe agora:</p>
+    <div id="ok-arquivos" class="stack" style="margin:22px 0 30px"></div>
+    <div class="card">
+      <h2 style="font-size:18px;margin-bottom:16px">Como começar</h2>
+      <ol id="ok-passos"></ol>
+    </div>
+    <p class="muted" style="margin-top:22px">Guarde o número da sua compra: <span class="code" id="ok-numero"></span>. Com ele você baixa de novo quando quiser, aqui nesta página. Os links acima valem por 1 hora.</p>
+  </section>
+
+  <!-- pix / em análise -->
+  <section id="v-pendente" class="card hide" aria-live="polite">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="spin" aria-hidden="true"></div>
+      <h2 style="font-size:20px">Estamos esperando a confirmação do pagamento</h2>
+    </div>
+    <p>Pagamentos por Pix ou boleto podem levar alguns minutos para cair. Esta página confere sozinha a cada 15 segundos e libera o download assim que for aprovado.</p>
+    <p class="muted">Número da compra: <span class="code" id="pend-numero"></span></p>
+    <button class="btn ghost" id="pend-btn" type="button">Conferir agora</button>
+  </section>
+
+  <!-- mensagens -->
+  <section id="v-msg" class="card hide" role="alert">
+    <h2 id="msg-titulo" style="font-size:20px"></h2>
+    <p id="msg-texto"></p>
+  </section>
+
+  <!-- reacesso -->
+  <section id="v-form" class="hide">
+    <span class="eyebrow">Área do cliente</span>
+    <h1>Baixar sua compra</h1>
+    <p>Digite o número da operação do Mercado Pago. Ele aparece no comprovante que chegou no seu e-mail e no app do Mercado Pago.</p>
+    <form id="form" class="card" style="margin-top:20px">
+      <label for="numero">Número da operação</label>
+      <input id="numero" inputmode="numeric" autocomplete="off" placeholder="Ex.: 123456789012" required>
+      <button class="btn" type="submit" style="margin-top:16px">Liberar download</button>
+    </form>
+  </section>
+
+  <p class="help muted" style="margin-top:34px">Precisa de ajuda? Fale com a gente no <a href="https://wa.me/5511945319807" target="_blank" rel="noopener">WhatsApp</a> ou pelo e-mail <a href="mailto:vortexlabscontato@gmail.com">vortexlabscontato@gmail.com</a>.</p>
+</main>
+
+<script>
+(() => {
+  const API = 'https://acxvkwmuapdpumgoubsh.supabase.co/functions/v1/loja/entrega'
+  const $ = (id) => document.getElementById(id)
+  const views = ['v-carregando', 'v-ok', 'v-pendente', 'v-msg', 'v-form']
+  const show = (...ids) => views.forEach(v => $(v).classList.toggle('hide', !ids.includes(v)))
+  let timer = null
+
+  function mensagem(titulo, texto, comForm) {
+    $('msg-titulo').textContent = titulo
+    $('msg-texto').textContent = texto
+    comForm ? show('v-msg', 'v-form') : show('v-msg')
+  }
+
+  function liberado(d) {
+    $('ok-titulo').textContent = d.titulo
+    $('ok-numero').textContent = d.payment_id
+    const box = $('ok-arquivos'); box.textContent = ''
+    d.arquivos.forEach((a, i) => {
+      const el = document.createElement('a')
+      el.className = 'btn' + (i > 0 ? ' ghost' : '')
+      el.href = a.url
+      el.setAttribute('download', a.nome)
+      el.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      el.appendChild(document.createTextNode(a.rotulo))
+      box.appendChild(el)
+    })
+    const ol = $('ok-passos'); ol.textContent = ''
+    d.passos.forEach(p => { const li = document.createElement('li'); li.textContent = p; ol.appendChild(li) })
+    show('v-ok')
+    try { localStorage.setItem('vortex_ultima_compra', d.payment_id) } catch (_) {}
+  }
+
+  async function conferir(id, silencioso) {
+    if (!silencioso) show('v-carregando')
+    let d
+    try {
+      const r = await fetch(API + '?payment_id=' + encodeURIComponent(id))
+      d = await r.json()
+    } catch (_) {
+      return mensagem('Não conseguimos conferir agora', 'Verifique sua internet e tente de novo em instantes.', true)
+    }
+    clearTimeout(timer)
+    if (d.ok) return liberado(d)
+    switch (d.motivo) {
+      case 'pendente':
+        $('pend-numero').textContent = id
+        show('v-pendente')
+        timer = setTimeout(() => conferir(id, true), 15000)
+        return
+      case 'recusado':
+        return mensagem('O pagamento não foi aprovado', 'Nenhum valor foi cobrado por esta tentativa. Você pode voltar ao site e tentar de novo com outro meio de pagamento.', false)
+      case 'nao_encontrado':
+      case 'numero_invalido':
+        return mensagem('Não encontramos essa compra', 'Confira o número da operação no comprovante do Mercado Pago e digite de novo.', true)
+      default:
+        return mensagem('Estamos com uma instabilidade', 'Seu pagamento está seguro. Tente de novo em alguns minutos ou fale com a gente no WhatsApp com o número da operação.', true)
+    }
+  }
+
+  $('pend-btn').addEventListener('click', () => conferir($('pend-numero').textContent, false))
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault()
+    const id = $('numero').value.replace(/\D/g, '')
+    if (id) conferir(id, false)
+  })
+
+  const q = new URLSearchParams(location.search)
+  const id = q.get('payment_id') || q.get('collection_id')
+  const erro = q.get('erro')
+  if (id && id !== 'null') {
+    conferir(id, false)
+  } else if (erro === 'indisponivel') {
+    mensagem('O pagamento está indisponível no momento', 'Tente de novo em alguns minutos ou fale com a gente no WhatsApp que finalizamos sua compra por lá.', false)
+  } else if (q.get('status') === 'null' || q.get('collection_status') === 'null') {
+    mensagem('Pagamento não concluído', 'Parece que você saiu antes de terminar o pagamento. Pode voltar ao site e tentar de novo quando quiser.', false)
+  } else {
+    show('v-form')
+  }
+})()
+</script>
+</body>
+</html>
